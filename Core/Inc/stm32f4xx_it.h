@@ -57,7 +57,7 @@ void PendSV_Handler(void);
 void SysTick_Handler(void);
 void EXTI15_10_IRQHandler(void);
 /* USER CODE BEGIN EFP */
-//void HAL_GPIO_EXIT_Callback(uint16_t GPIO_Pin);
+void HAL_GPIO_EXIT_Callback(uint16_t GPIO_Pin);
 /* USER CODE END EFP */
 
 #ifdef __cplusplus

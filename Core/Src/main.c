@@ -55,7 +55,7 @@ UART_HandleTypeDef huart3;
 PCD_HandleTypeDef hpcd_USB_OTG_FS;
 
 /* USER CODE BEGIN PV */
-//unsigned char Led_State;
+unsigned char Led_State;
 
 /* USER CODE END PV */
 
@@ -127,24 +127,11 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  HAL_ADC_Start(&hadc1);
+	  HAL_GPIO_TogglePin(LD2_GPIO_Port,LD2_Pin);
+	  HAL_Delay(100);
 
-	          /* ADC 변환 완료 대기 */
-	          if(HAL_ADC_PollForConversion(&hadc1, 1000) == HAL_OK)
-	          {
-	              /* ADC 값 읽기 */
-	              ADCValue = HAL_ADC_GetValue(&hadc1);
 
-	              printf("ADC = %d\r\n", ADCValue);
-
-	              /* 전압 계산 */
-	              Voltage = 3.3f * ((float)ADCValue / 4095.0f);
-
-	              printf("Voltage = %f V\r\n", Voltage);
-	          }
-
-	          HAL_Delay(500);
-    /* USER CODE END WHILE */
+	  /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
   }
@@ -427,7 +414,21 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
-
+void HAL_GPIO_EXIT_Callback(uint16_t GPIO_Pin)
+{
+	if(GPIO_Pin == USER_Btn_Pin)
+	{
+		if(Led_State == 0x00){
+			HAL_GPIO_WritePin(LD3_GPIO_Port,LD3_Pin,GPIO_PIN_SET);
+			Led_State = 0x01;
+		}
+		else
+		{
+			HAL_GPIO_WritePin(LD3_GPIO_Port,LD3_Pin,GPIO_PIN_RESET);
+			Led_State = 0x00;
+		}
+	}
+}
 /* USER CODE END 4 */
 
 /**
